@@ -2,7 +2,7 @@
 
 User manual for reportlab:
 
-https://docs.reportlab.com/rml/userguide/Chapter_1_Introduction/
+[https://docs.reportlab.com/rml/userguide/Chapter_1_Introduction/](https://docs.reportlab.com/reportlab/userguide/ch1_intro/)
 
 For Mac Users:
 
