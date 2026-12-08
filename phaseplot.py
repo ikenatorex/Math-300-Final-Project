@@ -38,9 +38,9 @@ def lorenz(t, xyz):
 
 ttlorenz = np.linspace(0, 50, 10000)
 
-# Solve two initial conditions
+# Solve on [1, 1, 1]
 sol_L1 = solve_ivp(lorenz, (0, 50), [1, 1, 1], t_eval=ttlorenz, rtol=1e-9, atol=1e-12)
-sol_L2 = solve_ivp(lorenz, (0, 50), [1.00001, 1, 1], t_eval=ttlorenz, rtol=1e-9, atol=1e-12)
+
 
 # Plot both trajectories
 fig = plt.figure(figsize=(10, 8))
