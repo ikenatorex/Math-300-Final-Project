@@ -13,17 +13,14 @@ custom_size = (48 * inch, 36 * inch)
 C = canvas.Canvas(str(output_path), pagesize = custom_size)
 
 # Adding title
-C.setFont("Helvetica-Bold", 72)
-C.drawString(2*inch, 34*inch, "Portraits of Motion: Phase Portraits of Nonlinear ODE Systems")
+C.setFont("Helvetica-Bold", 52)
+C.drawString(2*inch, 34*inch, "Portraits of Motion: Phase Portraits of Nonlinear ODE Systems. Authors: Isaac S. Logan G. Tia A. University of Washington, WA.")
 
 C.rect(2*inch,26*inch,5*inch,6*inch, fill=0)
 C.rect(2*inch,18*inch,5*inch,6*inch, fill=0)
 
 C.rect(16*inch,26*inch,5*inch,6*inch, fill=0)
 C.rect(16*inch,18*inch,5*inch,6*inch, fill=0)
-
-C.rect(30*inch,26*inch,5*inch,6*inch, fill=0)
-C.rect(30*inch,18*inch,5*inch,6*inch, fill=0)
 
 # Lorenz ode
 sigma = 10
@@ -49,26 +46,135 @@ sol_L2 = solve_ivp(lorenz, (0, 50), [1.00001, 1, 1], t_eval=ttlorenz, rtol=1e-9,
 fig = plt.figure(figsize=(10, 8))
 ax = fig.add_subplot(111, projection='3d')
 ax.plot(sol_L1.y[0], sol_L1.y[1], sol_L1.y[2], color='blue', lw=0.8, label='[1, 1, 1]')
-ax.plot(sol_L2.y[0], sol_L2.y[1], sol_L2.y[2], color='red', lw=0.8, label='[1.00001, 1, 1]')
-ax.set_title("Lorenz Phase Portrait")
+ax.set_title("Lorenz Phase Portrait rho = 28")
 ax.set_xlabel("X")
 ax.set_ylabel("Y")
 ax.set_zlabel("Z")
 ax.legend()
 fig.savefig("lorenz_comparison.png", dpi=300, bbox_inches="tight")
-C.drawImage("lorenz_comparison.png", 30*inch, 26*inch, width=5*inch, height=6*inch, preserveAspectRatio=True)
+C.drawImage("lorenz_comparison.png", 30*inch, 22*inch, width=9*inch, height=9*inch, preserveAspectRatio=True)
 
 # Plot of Lorenz phase portrait with rho = 14
 rho = 14
-sol_L3 = solve_ivp(lorenz, (0, 50), [1, 1, 1], t_eval=ttlorenz, rtol=1e-9, atol=1e-12)
+sol_L2 = solve_ivp(lorenz, (0, 50), [5, 5, 10], t_eval=ttlorenz, rtol=1e-9, atol=1e-12)
+fig = plt.figure(figsize=(10, 8))
 ax = fig.add_subplot(111, projection='3d')
-ax.plot(sol_L3.y[0], sol_L3.y[1], sol_L3.y[2], color='green', lw=0.8, label='[1, 1, 1]')
-ax.set_title("Lorenz Phase Portrait")
+ax.plot(sol_L2.y[0], sol_L2.y[1], sol_L2.y[2], color='green', lw=0.8, label='[5, 5, 10]')
+ax.set_title("Lorenz Phase Portrait rho = 14")
 ax.set_xlabel("X")
 ax.set_ylabel("Y")
 ax.set_zlabel("Z")
+ax.legend()
 fig.savefig("lorenz_rho14.png", dpi=300, bbox_inches="tight")
-C.drawImage("lorenz_rho14.png", 30*inch, 18*inch, width=5*inch, height=6*inch, preserveAspectRatio=True)
+C.drawImage("lorenz_rho14.png", 30*inch, 12*inch, width=9*inch, height=9*inch, preserveAspectRatio=True)
+
+# Information about the Lorenz system
+C.setFont("Helvetica-Bold", 36)
+C.drawString(30*inch, 33*inch, "Lorenz System")
+C.setFont("Helvetica", 26)
+C.drawString(40*inch, 30*inch, "Starting parameters:")
+C.drawString(40*inch, 29.5*inch, "rho = 28, sigma = 10, beta = 8/3")
+C.drawString(40*inch, 29*inch, "With these parameters, the Lorenz system")
+C.drawString(40*inch, 28.5*inch,"exhibits chaotic behavior around two fixed points.")
+C.drawString(40*inch, 28*inch, "The system spirals around these points")
+C.drawString(40*inch, 27.5*inch, "unpredictably and will never repeat or settle")
+C.drawString(40*inch, 27*inch, "into periodic motion.")
+
+C.drawString(40*inch, 20*inch, "Starting parameters:")
+C.drawString(40*inch, 19.5*inch, "rho = 14, sigma = 10, beta = 8/3")
+C.drawString(40*inch, 19*inch, "With these parameters, the Lorenz system")
+C.drawString(40*inch, 18.5*inch,"exhibits stable behavior into one fixed point.")
+C.drawString(40*inch, 18*inch, "The system spirals into this point and settles.")
+C.drawString(40*inch, 17.5*inch, "For rho=14 that point is around (5.48, 5.48, 13)")
+
+# Pendulum system
+ttpendulum = np.linspace(0, 10, 1000)
+
+g = 9.80  # Constant for gravity
+L = 1  # Length of pendulum
+
+
+
+def pendulum(t, z):
+  """Pendulum system written as first order ODES."""
+  th, o = z
+  dthdt = o
+  dodt = -(g / L) * np.sin(th)
+  return [dthdt, dodt]
+
+
+
+initial_conditions_Pend = [
+    [np.pi, 0],
+    [np.pi / 4, 0],
+    [np.pi / 2, 0],
+    [3 * np.pi / 4, 0],
+    [3 * np.pi / 2, 0],
+    [5 * np.pi / 4, 0],
+    [5 * np.pi / 2, 0],
+    [2 * np.pi, 0],
+]
+
+
+sol_Pend_info = []
+
+for th0, o0 in initial_conditions_Pend:
+  sol_Pend = solve_ivp(
+      pendulum, (0, 10), [th0, o0], t_eval=ttpendulum, rtol=1e-9, atol=1e-12
+  )
+  sol_Pend_info.append([sol_Pend.t, sol_Pend.y[0], sol_Pend.y[1]])
+
+
+fig3, ax = plt.subplots(figsize=(10, 8))
+for (th0, o0), (t, th, o) in zip(initial_conditions_Pend, sol_Pend_info):
+  (line,) = ax.plot(th, o, lw=1.2, label=f"[{th0:.2f}, {o0}]")
+  ax.plot(th[0], o[0], "o", color=line.get_color(), ms=4)
+
+ax.set_title("Pendulum Phase Portrait (L = 1)")
+ax.set_xlabel(r"$\theta$ (rad)")
+ax.set_ylabel(r"$\omega$ (rad/s)")
+ax.set_ylim(-7, 7)
+ax.grid(True, alpha=0.3)
+ax.legend()
+fig3.savefig("pendulum_L1.png", dpi=300, bbox_inches="tight")
+plt.close(fig3)
+C.drawImage(
+    "pendulum_L1.png",
+    2 * inch,
+    26 * inch,
+    width=5 * inch,
+    height=6 * inch,
+    preserveAspectRatio=True,
+) 
+L = 2.5
+sol_Pend_info_L25 = []
+for th0, o0 in initial_conditions_Pend:
+  sol_Pend = solve_ivp(
+      pendulum, (0, 10), [th0, o0], t_eval=ttpendulum, rtol=1e-9, atol=1e-12
+  )
+  sol_Pend_info_L25.append([sol_Pend.t, sol_Pend.y[0], sol_Pend.y[1]])
+
+fig4, ax = plt.subplots(figsize=(10, 8))
+for (th0, o0), (t, th, o) in zip(initial_conditions_Pend, sol_Pend_info_L25):
+  (line,) = ax.plot(th, o, lw=1.2, label=f"[{th0:.2f}, {o0}]")
+  ax.plot(th[0], o[0], "o", color=line.get_color(), ms=4)
+
+ax.set_title("Pendulum Phase Portrait (L = 2.5)")
+ax.set_xlabel(r"$\theta$ (rad)")
+ax.set_ylabel(r"$\omega$ (rad/s)")
+ax.set_ylim(-7, 7)
+ax.grid(True, alpha=0.3)
+ax.legend()
+fig4.savefig("pendulum_L25.png", dpi=300, bbox_inches="tight")
+plt.close(fig4)
+C.drawImage(
+    "pendulum_L25.png",
+    2 * inch,
+    18 * inch,
+    width=5 * inch,
+    height=6 * inch,
+    preserveAspectRatio=True,
+) 
 
 C.save()
 os.startfile(str(output_path))
