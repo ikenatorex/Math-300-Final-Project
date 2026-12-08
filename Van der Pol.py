@@ -1,6 +1,6 @@
 # Van der Pol
 C.setFont("Helvetica-Bold", 36)
-C.drawString(16*inch, 33*inch, "Lorenz System")
+C.drawString(16*inch, 33*inch, "Van der Pol")
 C.setFont("Helvetica", 26)
 C.drawString(26*inch, 30*inch, "Starting parameters:")
 C.drawString(26*inch, 29.5*inch, "mu = 1")
