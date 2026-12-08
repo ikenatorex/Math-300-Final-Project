@@ -41,7 +41,6 @@ ttlorenz = np.linspace(0, 50, 10000)
 # Solve on [1, 1, 1]
 sol_L1 = solve_ivp(lorenz, (0, 50), [1, 1, 1], t_eval=ttlorenz, rtol=1e-9, atol=1e-12)
 
-
 # Plot both trajectories
 fig = plt.figure(figsize=(10, 8))
 ax = fig.add_subplot(111, projection='3d')
@@ -68,6 +67,23 @@ ax.legend()
 fig.savefig("lorenz_rho14.png", dpi=300, bbox_inches="tight")
 C.drawImage("lorenz_rho14.png", 30*inch, 12*inch, width=9*inch, height=9*inch, preserveAspectRatio=True)
 
+# Plot difference between initail condition trajectories for rho = 28
+sol_L3 = solve_ivp(lorenz, (0, 50), [1.000001, 1, 1], t_eval=ttlorenz, rtol=1e-9, atol=1e-12)
+# Calculate Euclidean distance between trajectories
+distance = np.sqrt(
+    (sol_L1.y[0] - sol_L3.y[0])**2 +
+    (sol_L1.y[1] - sol_L3.y[1])**2 +
+    (sol_L1.y[2] - sol_L3.y[2])**2)
+
+fig, ax = plt.subplots(figsize=(10, 8))
+ax.semilogy(ttlorenz, distance)
+ax.set_title("Lorenz Trajectory Differences")
+ax.set_xlabel("Time")
+ax.set_ylabel("Euclidean Distance (log scale)")
+ax.grid(True)
+fig.savefig("lorenz_difference.png", dpi=300, bbox_inches="tight")
+C.drawImage("lorenz_difference.png", 30*inch, 2*inch, width=9*inch, height=9*inch, preserveAspectRatio=True)
+
 # Information about the Lorenz system
 C.setFont("Helvetica-Bold", 36)
 C.drawString(30*inch, 33*inch, "Lorenz System")
@@ -93,6 +109,12 @@ C.drawString(40*inch, 17*inch, "With these parameters, the Lorenz system")
 C.drawString(40*inch, 16.5*inch, "exhibits stable behavior into one fixed point.")
 C.drawString(40*inch, 15.5*inch, "This system spirals into this point and settles.")
 C.drawString(40*inch, 14.5*inch, "For rho=14 that point is around (5.48, 5.48, 13)")
+
+C.drawString(40*inch, 9.5*inch, "Sensitivity to initial conditions is shown here")
+C.drawString(40*inch, 9*inch, "by the rapid growth in distance between two")
+C.drawString(40*inch, 8.5*inch, "trajectories that start very close together.")
+C.drawString(40*inch, 7.5*inch, "That distance never recovers to the original 10^-6")
+C.drawString(40*inch, 7*inch, "difference in the initial condition of x.")
 
 # Pendulum system
 ttpendulum = np.linspace(0, 10, 1000)
