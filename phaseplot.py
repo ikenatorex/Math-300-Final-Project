@@ -16,12 +16,6 @@ C = canvas.Canvas(str(output_path), pagesize = custom_size)
 C.setFont("Helvetica-Bold", 52)
 C.drawString(2*inch, 34*inch, "Portraits of Motion: Phase Portraits of Nonlinear ODE Systems. Authors: Isaac S. Logan G. Tia A. University of Washington, WA.")
 
-C.rect(2*inch,26*inch,5*inch,6*inch, fill=0)
-C.rect(2*inch,18*inch,5*inch,6*inch, fill=0)
-
-C.rect(16*inch,26*inch,5*inch,6*inch, fill=0)
-C.rect(16*inch,18*inch,5*inch,6*inch, fill=0)
-
 # Lorenz ode
 sigma = 10
 rho = 28
