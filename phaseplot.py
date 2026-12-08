@@ -205,5 +205,24 @@ C.drawImage(
     preserveAspectRatio=True,
 ) 
 
+# AI statement, Author Contribution, References
+C.setFont("Helvetica-Bold", 36)
+C.drawString(2*inch, 7.5*inch, "AI Statement")
+C.setFont("Helvetica", 26)
+C.drawString(2*inch, 7*inch, "This poster was completed without use of AI. Some bugs were fixed with vs code copilot assitance. All anaysis was done by humans.")
+C.setFont("Helvetica-Bold", 36)
+C.drawString(2*inch, 6.5*inch, "Author Contributions")
+C.setFont("Helvetica", 26)
+C.drawString(2*inch, 6*inch, "Isaac S.: All work on Lorenz system, creation of blank poster, title.")
+C.drawString(2*inch, 5.5*inch, "Tia A.: All work on Van der Pol system.")
+C.drawString(2*inch, 5*inch, "Logan G.: All work on Pendulum system.")
+C.setFont("Helvetica-Bold", 36)
+C.drawString(2*inch, 4.5*inch, "References")
+C.setFont("Helvetica", 26)
+C.drawString(2*inch, 4*inch, "Wikipedia. List of nonlinear ordinary differential equations. https://en.wikipedia.org/wiki/List_of_nonlinear_ordinary_differential_equations")
+C.drawString(2*inch, 3.5*inch, "Wikipedia. Pendulum (mechanics). https://en.wikipedia.org/wiki/Pendulum_(mechanics)")
+C.drawString(2*inch, 3*inch, "Wikipedia. Van der Pol oscillator. https://en.wikipedia.org/wiki/Van_der_Pol_oscillator")
+C.drawString(2*inch, 2.5*inch, "Wikipedia. Lorenz system. https://en.wikipedia.org/wiki/Lorenz_system")
+
 C.save()
 os.startfile(str(output_path))
