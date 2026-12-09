@@ -3,10 +3,17 @@ from reportlab.pdfgen import canvas
 from pathlib import Path
 import os
 import numpy as np
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.integrate import solve_ivp
 
-output_path = Path.home() / "Downloads" / "poster_36X48inch.pdf"
+output_dir = Path.home() / "Downloads"
+output_path = output_dir / "poster_36X48inch.pdf"
+lorenz_comparison_path = output_dir / "lorenz_comparison.png"
+lorenz_rho14_path = output_dir / "lorenz_rho14.png"
+pendulum_L1_path = output_dir / "pendulum_L1.png"
+pendulum_L25_path = output_dir / "pendulum_L25.png"
 
 # Making the blank poster base, 36X48 inches
 custom_size = (48 * inch, 36 * inch)
@@ -104,11 +111,15 @@ C.drawString(40*inch, 16.5*inch, "exhibits stable behavior into one fixed point.
 C.drawString(40*inch, 15.5*inch, "This system spirals into this point and settles.")
 C.drawString(40*inch, 14.5*inch, "For rho=14 that point is around (5.48, 5.48, 13)")
 
+C.setFont("Helvetica-Bold", 26)
+C.drawString(40*inch, 11*inch, "Log-Log plot of difference in initial")
+C.drawString(40*inch, 10.5*inch, "conditions [1,1,1] and [1.000001,1,1]")
+C.setFont("Helvetica", 26)
 C.drawString(40*inch, 9.5*inch, "Sensitivity to initial conditions is shown here")
 C.drawString(40*inch, 9*inch, "by the rapid growth in distance between two")
 C.drawString(40*inch, 8.5*inch, "trajectories that start very close together.")
-C.drawString(40*inch, 7.5*inch, "That distance never recovers to the original 10^-6")
-C.drawString(40*inch, 7*inch, "difference in the initial condition of x.")
+C.drawString(40*inch, 7.5*inch, "That distance never recovers to the original")
+C.drawString(40*inch, 7*inch, "10^-6 difference in the initial condition of x.")
 
 # Pendulum system
 ttpendulum = np.linspace(0, 10, 1000)
@@ -159,14 +170,14 @@ ax.set_ylabel(r"$\omega$ (rad/s)")
 ax.set_ylim(-7, 7)
 ax.grid(True, alpha=0.3)
 ax.legend()
-fig3.savefig("pendulum_L1.png", dpi=300, bbox_inches="tight")
+fig3.savefig(pendulum_L1_path, dpi=300, bbox_inches="tight")
 plt.close(fig3)
 C.drawImage(
-    "pendulum_L1.png",
-    2 * inch,
-    26 * inch,
-    width=5 * inch,
-    height=6 * inch,
+    str(pendulum_L1_path),
+    0,
+    22 * inch,
+    width=9 * inch,
+    height=9 * inch,
     preserveAspectRatio=True,
 ) 
 L = 2.5
@@ -188,16 +199,44 @@ ax.set_ylabel(r"$\omega$ (rad/s)")
 ax.set_ylim(-7, 7)
 ax.grid(True, alpha=0.3)
 ax.legend()
-fig4.savefig("pendulum_L25.png", dpi=300, bbox_inches="tight")
+fig4.savefig(pendulum_L25_path, dpi=300, bbox_inches="tight")
 plt.close(fig4)
 C.drawImage(
-    "pendulum_L25.png",
-    2 * inch,
-    18 * inch,
-    width=5 * inch,
-    height=6 * inch,
+    str(pendulum_L25_path),
+    0,
+    12 * inch,
+    width=9 * inch,
+    height=9 * inch,
     preserveAspectRatio=True,
 ) 
+
+# Information about the Pendulum system
+C.setFillColorRGB(0, 0, 0)
+C.setFont("Helvetica-Bold", 36)
+C.drawString(2*inch, 33 * inch, "Pendulum System")
+
+C.setFont("Helvetica-Bold", 24)
+C.drawString(10 * inch, 30.5 * inch, "Pendulum: L = 1")
+C.setFont("Helvetica", 26)
+C.drawString(10 * inch, 29.5 * inch, "Starting parameters: L = 1, g = 9.80")
+C.drawString(10 * inch, 29 * inch, "With these parameters, the pendulum")
+C.drawString(10 * inch, 28.5 * inch, "system exhibits steady, repeating motion")
+C.drawString(10 * inch, 28 * inch, "around its center points.")
+C.drawString(10 * inch, 27.5 * inch, "Unlike the Lorenz system, the loops")
+C.drawString(10 * inch, 27 * inch, "never spiral in or turn chaotic, though")
+C.drawString(10*inch, 26.5 * inch, "long run times can add small errors.")
+
+C.setFont("Helvetica-Bold", 24)
+C.drawString(10 * inch, 20.5 * inch, "Pendulum: L = 2.5")
+C.setFont("Helvetica", 26)
+C.drawString(10 * inch, 19.5 * inch, "Starting parameters: L = 2.5, g = 9.80")
+C.drawString(10 * inch, 19 * inch, "With these parameters, the pendulum")
+C.drawString(10 * inch, 18.5 * inch, "system still repeats the same loops,")
+C.drawString(10 * inch, 18 * inch, "but swings slower and reaches a")
+C.drawString(10*inch, 17.5 * inch, "lower top speed.")
+C.drawString(10 * inch, 17 * inch, "For L = 2.5, the loops look flatter ")
+C.drawString(10 * inch, 16.5 * inch, "than at L = 1, and accuracy depends")
+C.drawString(10*inch, 16 * inch, "on keeping small step sizes.")
 
 
 # Van der Pol
@@ -247,7 +286,7 @@ ax.set_xlim(-5, 5); ax.set_ylim(-5, 5); ax.set_aspect("equal")
 ax.set_xlabel("x"); ax.set_ylabel("y"); ax.legend(loc="upper right")
 ax.set_title("phase portrait mu = 1")
 fig.savefig("VDP_mu1.png", dpi=300, bbox_inches="tight")
-C.drawImage("VDP_mu1.png", 16*inch, 18*inch, width=5*inch, height=6*inch, preserveAspectRatio=True)
+C.drawImage("VDP_mu1.png", 16*inch, 14*inch, width=6*inch, height=7*inch, preserveAspectRatio=True)
 
 # for mu = 10
 def F(t, u):
@@ -272,26 +311,31 @@ ax.set_xlim(-10, 10); ax.set_ylim(-15, 15); ax.set_aspect("equal")
 ax.set_xlabel("x"); ax.set_ylabel("y"); ax.legend(loc="upper right")
 ax.set_title("phase portrait mu = 10")
 fig.savefig("VDP_mu10.png", dpi=300, bbox_inches="tight")
-C.drawImage("VDP_mu10.png", 16*inch, 26*inch, width=5*inch, height=6*inch, preserveAspectRatio=True)
+C.drawImage("VDP_mu10.png", 16*inch, 24*inch, width=7*inch, height=8*inch, preserveAspectRatio=True)
+
 
 # AI statement, Author Contribution, References
 C.setFont("Helvetica-Bold", 36)
 C.drawString(2*inch, 7.5*inch, "AI Statement")
+C.setFillColorRGB(0, 0, 0)
 C.setFont("Helvetica", 26)
-C.drawString(2*inch, 7*inch, "This poster was completed without use of AI. Some bugs were fixed with vs code copilot assitance. All anaysis was done by humans.")
+C.drawString(2*inch, 7*inch, "This poster was completed without the use of AI.")
+C.drawString(2*inch, 6.5*inch, "Some bugs were fixed with VS Code Copilot assistance.")
+C.drawString(2*inch, 6*inch, "All analysis was performed by the human authors.")
 C.setFont("Helvetica-Bold", 36)
-C.drawString(2*inch, 6.5*inch, "Author Contributions")
+C.drawString(2*inch, 5.5*inch, "Author Contributions")
 C.setFont("Helvetica", 26)
-C.drawString(2*inch, 6*inch, "Isaac S.: All work on Lorenz system, creation of blank poster, title.")
-C.drawString(2*inch, 5.5*inch, "Tia A.: All work on Van der Pol system.")
-C.drawString(2*inch, 5*inch, "Logan G.: All work on Pendulum system.")
+C.drawString(2*inch, 5*inch, "Isaac S.: All work on Lorenz system, creation of blank poster, title.")
+C.drawString(2*inch, 4.5*inch, "Tia A.: All work on Van der Pol system.")
+C.drawString(2*inch, 4*inch, "Logan G.: All work on Pendulum system.")
 C.setFont("Helvetica-Bold", 36)
-C.drawString(2*inch, 4.5*inch, "References")
+C.drawString(2*inch, 3.5*inch, "References")
 C.setFont("Helvetica", 26)
-C.drawString(2*inch, 4*inch, "Wikipedia. List of nonlinear ordinary differential equations. https://en.wikipedia.org/wiki/List_of_nonlinear_ordinary_differential_equations")
-C.drawString(2*inch, 3.5*inch, "Wikipedia. Pendulum (mechanics). https://en.wikipedia.org/wiki/Pendulum_(mechanics)")
-C.drawString(2*inch, 3*inch, "Wikipedia. Van der Pol oscillator. https://en.wikipedia.org/wiki/Van_der_Pol_oscillator")
-C.drawString(2*inch, 2.5*inch, "Wikipedia. Lorenz system. https://en.wikipedia.org/wiki/Lorenz_system")
+C.drawString(2*inch, 3*inch, "Wikipedia. List of nonlinear ordinary differential equations. https://en.wikipedia.org/wiki/List_of_nonlinear_ordinary_differential_equations")
+C.drawString(2*inch, 2.5*inch, "Wikipedia. Pendulum (mechanics). https://en.wikipedia.org/wiki/Pendulum_(mechanics)")
+C.drawString(2*inch, 2*inch, "Wikipedia. Van der Pol oscillator. https://en.wikipedia.org/wiki/Van_der_Pol_oscillator")
+C.drawString(2*inch, 1.5*inch, "Wikipedia. Lorenz system. https://en.wikipedia.org/wiki/Lorenz_system")
+
 
 C.save()
 os.startfile(str(output_path))
