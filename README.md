@@ -1,9 +1,41 @@
 # Math-300-Final-Project
 
-User manual for reportlab:
+Dependencies:
 
-[https://docs.reportlab.com/rml/userguide/Chapter_1_Introduction/](https://docs.reportlab.com/reportlab/userguide/ch1_intro/)
+The following Python packages are required:
+
+NumPy
+
+Matplotlib
+
+SciPy
+
+ReportLab
+
+Running the Code:
+
+Open the project in VS Code or GitHub Codespaces.
+
+Install the required dependencies.
+
+Run the Python script containing the poster-generation code.
+
+The program generates the plots and assembles them into a PDF poster.
+
+The final PDF is saved in the user's Downloads folder as:
+
+poster_36X48inch.pdf
+
+On Windows, the script attempts to automatically open the completed PDF.
 
 For Mac Users:
 
 Replace os.startfile() with os.system()
+
+Authors
+
+Isaac S. – Lorenz System and poster creation.
+
+Logan G. – Pendulum System.
+
+Tia A. – Van der Pol System.
