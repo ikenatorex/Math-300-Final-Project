@@ -32,7 +32,15 @@ For Mac Users:
 
 Replace os.startfile() with os.system()
 
-Authors
+AI disclosure:
+
+The poster was made without the use of AI.
+
+Some bugs were fixed with VS code Copilot assistance.
+
+All analysis was done by humans.
+
+Authors and contributions:
 
 Isaac S. – Lorenz System and poster creation.
 
